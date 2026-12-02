@@ -228,7 +228,7 @@ function exportSticker(format) {
       return;
     }
     const actualFormat = blob.type === 'image/webp' ? 'webp' : 'png';
-    saveBlob(blob, `ttsticker-512.${actualFormat}`);
+    saveBlob(blob, `frame-cut-512.${actualFormat}`);
     setStatus(`${actualFormat.toUpperCase()} square still saved at 512 × 512. The media stayed on your device.`);
   }, mime, 0.94);
 }
@@ -288,14 +288,26 @@ function useVideo(file) {
   video.muted = true;
   video.playsInline = true;
   video.preload = 'metadata';
-  video.addEventListener('loadedmetadata', () => {
-    if (loadToken !== mediaLoadToken) return;
-    if (!Number.isFinite(video.duration) || video.videoWidth === 0) {
-      setStatus('This video has no readable timeline or dimensions in this browser. Try MP4 or WebM.');
-      URL.revokeObjectURL(url);
-      if (mediaUrl === url) mediaUrl = '';
+  let setupFinished = false;
+  let durationProbeTimeout = 0;
+
+  const failVideoLoad = message => {
+    if (loadToken !== mediaLoadToken || setupFinished) return;
+    setupFinished = true;
+    window.clearTimeout(durationProbeTimeout);
+    URL.revokeObjectURL(url);
+    if (mediaUrl === url) mediaUrl = '';
+    setStatus(message);
+  };
+
+  const finishVideoLoad = () => {
+    if (loadToken !== mediaLoadToken || setupFinished) return;
+    if (!Number.isFinite(video.duration) || video.duration <= 0 || video.videoWidth === 0) {
+      failVideoLoad('This video duration could not be read here. Try an MP4 or a WebM file with a duration index.');
       return;
     }
+    setupFinished = true;
+    window.clearTimeout(durationProbeTimeout);
     media = video;
     mediaWidth = video.videoWidth;
     mediaHeight = video.videoHeight;
@@ -313,11 +325,46 @@ function useVideo(file) {
     updateFittedRect();
     drawSource();
     setStatus(`Video ready: ${file.name}. Scrub to a frame, then drag the square crop.`);
+  };
+
+  video.addEventListener('loadedmetadata', () => {
+    if (loadToken !== mediaLoadToken) return;
+    if (video.videoWidth === 0) {
+      failVideoLoad('This video has no readable dimensions in this browser. Try a browser-friendly MP4 or WebM clip.');
+      return;
+    }
+
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      finishVideoLoad();
+      return;
+    }
+
+    // Some MediaRecorder WebM files omit a duration index. Seeking near the
+    // end lets Chromium discover the segment length before we build the slider.
+    video.addEventListener('seeked', () => {
+      if (loadToken !== mediaLoadToken) return;
+      if (!Number.isFinite(video.duration) || video.duration <= 0) {
+        failVideoLoad('This video duration could not be read here. Try an MP4 or a WebM file with a duration index.');
+        return;
+      }
+      video.addEventListener('seeked', finishVideoLoad, { once: true });
+      try {
+        video.currentTime = 0;
+      } catch {
+        finishVideoLoad();
+      }
+    }, { once: true });
+    durationProbeTimeout = window.setTimeout(() => {
+      failVideoLoad('This video duration could not be read here. Try an MP4 or a WebM file with a duration index.');
+    }, 6000);
+    try {
+      video.currentTime = 1000000;
+    } catch {
+      failVideoLoad('This video duration could not be read here. Try an MP4 or a WebM file with a duration index.');
+    }
   }, { once: true });
   video.addEventListener('error', () => {
-    URL.revokeObjectURL(url);
-    if (mediaUrl === url) mediaUrl = '';
-    setStatus('This video codec could not be decoded here. Try a browser-friendly MP4 or WebM clip.');
+    failVideoLoad('This video codec could not be decoded here. Try a browser-friendly MP4 or WebM clip.');
   }, { once: true });
   video.addEventListener('loadeddata', () => {
     if (media === video) drawSource();
