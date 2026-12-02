@@ -1,0 +1,85 @@
+.sticker-app {
+  --st-ink: #183b3b;
+  --st-muted: #657474;
+  --st-green: #2a7568;
+  --st-orange: #ee9c79;
+  color: var(--st-ink);
+  padding: clamp(21px, 4.4vw, 43px);
+  overflow: hidden;
+  border: 1px solid #ddd9ca;
+  border-radius: 23px;
+  background: #f6f3e9;
+  font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.sticker-app * { box-sizing: border-box; }
+.sticker-app button, .sticker-app input { font: inherit; }
+.sticker-app button { color: inherit; }
+.sticker-app :focus-visible { outline: 2px solid #e68866; outline-offset: 3px; }
+.sticker-header { padding-bottom: 26px; }
+.sticker-brandline { display: flex; align-items: center; gap: 9px; color: #45736b; font: 700 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
+.sticker-brand-mark { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; color: #f5f3e8; background: #287365; font-size: 16px; }
+.sticker-header h1 { margin: 21px 0 0; color: #183b3b; font: 500 clamp(36px, 6.3vw, 64px)/.94 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+.sticker-deck { max-width: 55ch; margin: 12px 0 0; color: #6b7771; font: 400 14px/1.7 Georgia, "Times New Roman", serif; }
+.sticker-layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(275px, .78fr); gap: 24px; align-items: start; }
+.sticker-editor { min-width: 0; padding: 13px; border: 1px solid #d9d6ca; border-radius: 15px; background: #e9e7dc; }
+.sticker-editor-top, .sticker-editor-foot { display: flex; justify-content: space-between; gap: 10px; color: #6c7974; font: 700 9px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+.sticker-editor-top { min-height: 27px; align-items: center; padding: 0 3px 9px; }
+.sticker-editor-top > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.sticker-editor-top i { width: 6px; height: 6px; border-radius: 50%; background: #e18d69; box-shadow: 0 0 0 3px #e18d6924; }
+.sticker-editor-top > span:last-child { color: #8b9184; text-align: right; }
+.sticker-stage { position: relative; aspect-ratio: 640 / 440; overflow: hidden; border: 1px solid #d3d1c5; border-radius: 9px; background: #e1e0d7; }
+.sticker-stage canvas { display: block; width: 100%; height: 100%; }
+.sticker-crop { position: absolute; display: grid; place-items: center; padding: 0; border: 1px solid #fffef1; border-radius: 4px; background: #173b3a12; box-shadow: 0 0 0 999px #102e2c3c, 0 0 0 1px #153f3bcc; touch-action: none; cursor: grab; }
+.sticker-crop:active { cursor: grabbing; }
+.sticker-crop::before { position: absolute; inset: 33.333%; border-top: 1px solid #fffbd77a; border-left: 1px solid #fffbd77a; content: ""; }
+.sticker-crop::after { position: absolute; inset: 0; border: 1px dashed #fffef0a8; border-radius: 4px; content: ""; pointer-events: none; }
+.sticker-crop-label { position: absolute; top: 50%; left: 50%; padding: 4px 6px; transform: translate(-50%, -50%); border: 1px solid #fffef181; border-radius: 3px; color: #fffdf0; background: #173b3ab8; font: 700 8px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; white-space: nowrap; text-shadow: 0 1px 3px #173b3a; pointer-events: none; }
+.sticker-crop-corner { position: absolute; z-index: 1; width: 11px; height: 11px; border-color: #fffbdf; border-style: solid; }
+.sticker-crop-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.sticker-crop-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.sticker-crop-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.sticker-crop-br { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+.sticker-stage-hint { position: absolute; right: 9px; bottom: 8px; padding: 4px 6px; border-radius: 3px; color: #f8f5e7; background: #173b3a99; font: 700 7px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; pointer-events: none; }
+.sticker-timeline { margin: 13px 4px 4px; padding: 10px 11px 7px; border: 1px solid #d2d0c5; border-radius: 7px; background: #f1efe6; }
+.sticker-timeline[hidden] { display: none; }
+.sticker-timeline-meta, .sticker-timeline-ends { display: flex; justify-content: space-between; gap: 12px; color: #738079; font: 700 9px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+.sticker-timeline-meta output { color: #286b5f; font-variant-numeric: tabular-nums; }
+.sticker-timeline input { display: block; width: 100%; height: 18px; margin: 6px 0 3px; accent-color: #287365; cursor: pointer; }
+.sticker-timeline-ends { color: #9a9f94; font-size: 8px; font-weight: 500; }
+.sticker-editor-foot { padding: 12px 3px 1px; color: #8a9185; font-size: 8px; }
+.sticker-side { padding: 3px 0 0; }
+.sticker-step-label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sticker-step-label > span { color: #2d796b; font: 700 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sticker-step-label h2 { margin: 0; color: #183b3b; font-size: 13px; font-weight: 700; }
+.sticker-picker { display: flex; min-height: 62px; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid #d0d4c5; border-radius: 9px; background: #eeefe5; cursor: pointer; transition: border-color .16s, background .16s; }
+.sticker-picker:hover { border-color: #579281; background: #e6eee4; }
+.sticker-picker-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; color: #266b60; background: #d6e7dc; font-size: 18px; }
+.sticker-picker strong, .sticker-picker small { display: block; }
+.sticker-picker strong { color: #254743; font-size: 11px; font-weight: 700; }
+.sticker-picker small { margin-top: 3px; color: #869088; font-size: 9px; }
+.sticker-picker-arrow { margin-left: auto; color: #448275; font-size: 18px; }
+.sticker-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.sticker-reset { margin-top: 8px; padding: 0; border: 0; color: #78837b; background: transparent; font-size: 10px !important; text-decoration: underline; text-decoration-color: #c1c6b9; text-underline-offset: 3px; cursor: pointer; }
+.sticker-reset:hover { color: #267064; }
+.sticker-step-second { margin: 23px 0 7px; }
+.sticker-instruction { margin: 0 0 11px; color: #778078; font: 400 11px/1.6 Georgia, "Times New Roman", serif; }
+.sticker-result-card { padding: 10px; border: 1px solid #d6d5c9; border-radius: 10px; background: #ebe9df; }
+.sticker-result-label, .sticker-result-footer { display: flex; justify-content: space-between; gap: 10px; color: #738078; font: 700 8px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+.sticker-result-label { padding: 0 1px 8px; }
+.sticker-result-label span:last-child { color: #a2a397; }
+.sticker-result-card canvas { display: block; width: min(100%, 254px); height: auto; margin: 0 auto; border: 1px solid #d1cec0; border-radius: 5px; background-color: #f7f4e9; background-image: linear-gradient(45deg, #dedfd3 25%, transparent 25%), linear-gradient(-45deg, #dedfd3 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #dedfd3 75%), linear-gradient(-45deg, transparent 75%, #dedfd3 75%); background-position: 0 0, 0 5px, 5px -5px, -5px 0; background-size: 10px 10px; }
+.sticker-result-footer { padding: 8px 1px 0; color: #9a9d90; font-size: 7px; letter-spacing: .04em; }
+.sticker-export-row { display: grid; grid-template-columns: 1fr 54px; gap: 7px; margin-top: 10px; }
+.sticker-export-row button { min-height: 41px; border: 1px solid #276b5f; border-radius: 7px; color: #fffaf0; background: #287365; font-size: 11px !important; font-weight: 700; cursor: pointer; transition: background .16s, transform .16s; }
+.sticker-export-row button:hover { background: #1d6056; transform: translateY(-1px); }
+.sticker-export-row button:first-child { display: flex; justify-content: space-between; align-items: center; padding: 9px 13px; }
+.sticker-export-row button:first-child span:last-child { font-size: 16px; }
+.sticker-export-row button:last-child { border-color: #c8cabb; color: #586a61; background: #e8e8dc; font-size: 9px !important; letter-spacing: .08em; }
+.sticker-export-row button:last-child:hover { border-color: #82968a; background: #e0e7db; }
+.sticker-status { min-height: 32px; margin: 9px 1px 0; color: #78847b; font-size: 9px; line-height: 1.55; }
+.sticker-note { display: grid; grid-template-columns: minmax(125px, .28fr) 1fr; gap: 16px; margin-top: 23px; padding: 15px 2px 0; border-top: 1px solid #dedbcc; }
+.sticker-note > span { padding-top: 2px; color: #36786b; font: 700 8px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+.sticker-note p { max-width: 80ch; margin: 0; color: #81887e; font-size: 9px; line-height: 1.65; }
+@media (max-width: 740px) { .sticker-layout { grid-template-columns: 1fr; } .sticker-side { display: grid; grid-template-columns: 1fr; } .sticker-result-card { max-width: 400px; } .sticker-result-card canvas { width: min(100%, 280px); } }
+@media (max-width: 480px) { .sticker-app { padding: 19px 14px; border-radius: 16px; } .sticker-layout { gap: 19px; } .sticker-editor { padding: 9px; } .sticker-header { padding-bottom: 20px; } .sticker-header h1 { margin-top: 18px; font-size: clamp(37px, 11vw, 51px); } .sticker-deck { max-width: 38ch; font-size: 13px; } .sticker-editor-top, .sticker-editor-foot { font-size: 7px; } .sticker-editor-top { letter-spacing: .05em; } .sticker-crop-label { font-size: 7px; } .sticker-note { grid-template-columns: 1fr; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .sticker-app *, .sticker-app *::before, .sticker-app *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

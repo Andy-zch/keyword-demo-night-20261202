@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Play seven quick prompts, find the answer with the lowest modeled pick share, and save your best local score. A self-contained Krillion-inspired guessing game."><title>Rare Seven — A Seven-Round Rare Answer Game</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="./tool.css"></head>
+<body><header class="demo-top"><a href="../index.html">← All demos</a></header><div class="demo-shell"><div data-gf-tool="rare-seven"><div class="game-shell">
+  <header class="masthead">
+    <a class="brand" href="#home" aria-label="Rare Seven home">RARE SEVEN</a>
+  </header>
+
+  <section class="intro" aria-labelledby="game-title">
+    <div>
+      <p class="eyebrow">PICK THE RARE ANSWER</p>
+      <h1 id="game-title">Rare Seven</h1>
+      <p class="lede">Seven questions. Four answers. Can you see past the obvious pick?</p>
+    </div>
+    <div class="personal-best" aria-label="Your best score">
+      <span>YOUR BEST</span>
+      <strong data-best>—</strong>
+    </div>
+  </section>
+
+  <main class="play-card" aria-live="polite">
+    <div class="play-top">
+      <span class="round-label" data-round-label>FRESH SET</span>
+      <span class="round-count" data-round-count>READY</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+      <span data-progress></span>
+    </div>
+
+    <div class="game-body" data-game-body>
+      <div class="start-copy">
+        <div class="orbit-mark" aria-hidden="true"><span>?</span></div>
+        <p class="start-kicker">Inspired by Krillion’s seven-clue, uncommon-answer format.</p>
+        <p class="start-detail">Pick the answer you think the fewest people would choose. Earn more points with a less obvious answer. Settle the score after seven rounds.</p>
+        <button class="primary-button" data-start type="button">Deal me in <span aria-hidden="true">↗</span></button>
+        <p class="privacy-note">Demo-only sample weights · your score stays on this device.</p>
+      </div>
+    </div>
+    <div class="play-bottom" data-play-bottom><span>One pick per round.</span><span>Lowest modeled share wins.</span></div>
+  </main>
+
+  <aside class="rules-row" aria-label="How this prototype scores">
+    <p><strong>Lowest modeled pick share takes the round.</strong> The hand-made sample model scores choices. It does not count real players or live survey results.</p>
+  </aside>
+</div>
+</div></div><script src="./script.js"></script></body></html>

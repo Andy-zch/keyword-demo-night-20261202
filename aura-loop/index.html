@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Create a looping Aura Flex portrait effect from a photo. Preview a monochrome portrait with animated color halos, then save a short WebM loop or a PNG still."><title>Flex Aura Portrait Studio</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="./tool.css"></head>
+<body><header class="demo-top"><a href="../index.html">← All demos</a></header><div class="demo-shell"><div data-gf-tool="aura-loop"><section class="aura-app" aria-labelledby="aura-title">
+  <header class="aura-heading">
+    <p class="aura-eyebrow">FLEX AURA STUDIO <span>01 / PORTRAIT</span></p>
+    <h1 id="aura-title">Let your portrait glow.</h1>
+    <p class="aura-intro">Turn a still portrait into a soft, monochrome Aura Flex loop. Adjust the light, keep the texture, and save a version to share.</p>
+  </header>
+
+  <div class="aura-workspace">
+    <aside class="aura-controls" aria-label="Effect controls">
+      <section class="aura-control-group">
+        <div class="aura-section-heading">
+          <span class="aura-step">01</span>
+          <h2>Choose a portrait</h2>
+        </div>
+        <label class="aura-upload" for="aura-file">
+          <span class="aura-upload-icon" aria-hidden="true">＋</span>
+          <span><strong>Choose an image</strong><small>JPG, PNG or WebP · up to 20 MB</small></span>
+        </label>
+        <input class="aura-file-input" id="aura-file" type="file" accept="image/jpeg,image/png,image/webp">
+        <button class="aura-text-button" id="aura-reset" type="button">Restore the original demo</button>
+      </section>
+
+      <section class="aura-control-group">
+        <div class="aura-section-heading">
+          <span class="aura-step">02</span>
+          <h2>Choose a light</h2>
+        </div>
+        <div class="aura-presets" role="group" aria-label="Aura color preset">
+          <button class="aura-preset is-active" type="button" data-preset="mint" aria-pressed="true"><span class="swatch swatch-mint"></span>Mint / lilac</button>
+          <button class="aura-preset" type="button" data-preset="ember" aria-pressed="false"><span class="swatch swatch-ember"></span>Rose / amber</button>
+          <button class="aura-preset" type="button" data-preset="ice" aria-pressed="false"><span class="swatch swatch-ice"></span>Ice / blue</button>
+        </div>
+        <label class="aura-range-label" for="aura-strength"><span>Glow strength</span><output id="aura-strength-value" for="aura-strength">68%</output></label>
+        <input class="aura-range" id="aura-strength" type="range" min="15" max="100" value="68">
+      </section>
+
+      <section class="aura-control-group aura-motion-group">
+        <div class="aura-section-heading">
+          <span class="aura-step">03</span>
+          <h2>Motion</h2>
+        </div>
+        <button class="aura-motion-toggle" id="aura-motion" type="button" aria-pressed="true">
+          <span class="aura-motion-dot" aria-hidden="true"></span>
+          <span><strong id="aura-motion-label">Aura is moving</strong><small>One gentle pulse every four seconds</small></span>
+        </button>
+        <p class="aura-format-note" id="aura-format-note">WebM loop recording is checked in this browser. A PNG still is always available.</p>
+      </section>
+
+      <div class="aura-exports">
+        <button class="aura-export-primary" id="aura-record" type="button"><span aria-hidden="true">◉</span> Record 4 sec loop</button>
+        <button class="aura-export-secondary" id="aura-save-still" type="button">Save PNG still <span aria-hidden="true">↗</span></button>
+        <p class="aura-status" id="aura-status" role="status" aria-live="polite">Original demo portrait is ready. Your image stays on this device.</p>
+      </div>
+    </aside>
+
+    <section class="aura-preview" aria-label="Live portrait preview">
+      <div class="aura-preview-meta"><span>LIVE PORTRAIT</span><span class="aura-live-indicator"><i aria-hidden="true"></i>LOCAL PREVIEW</span></div>
+      <div class="aura-canvas-wrap"><canvas id="aura-canvas" width="720" height="900" role="img" aria-label="Monochrome portrait with animated Aura Flex light effects"></canvas><div class="aura-canvas-corner">AF—01</div></div>
+      <div class="aura-preview-caption"><span id="aura-image-name">Soft signal / 01</span><span>4:5 · 720 × 900</span></div>
+    </section>
+  </div>
+
+  <footer class="aura-footnote"><span>LOCAL BY DESIGN</span><p>Image processing happens in this tab. Nothing is uploaded. Video export depends on browser canvas recording support, so keep a PNG still as your fallback.</p></footer>
+</section>
+</div></div><script src="./script.js"></script></body></html>
